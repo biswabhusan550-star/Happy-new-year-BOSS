@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#100d25" />
+<title>A Little New Year Wish ✨</title>
+<style>
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#39245c 0%,#17132f 42%,#090b19 100%);display:grid;place-items:center;padding:28px 16px}
+  .stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff9 50%,transparent 60%),radial-gradient(1px 1px at 80px 120px,#fff9 50%,transparent 60%),radial-gradient(1.5px 1.5px at 160px 70px,#d9c7ffb8 50%,transparent 60%),radial-gradient(1px 1px at 230px 180px,#fff8 50%,transparent 60%);background-size:280px 230px;animation:twinkle 5s ease-in-out infinite alternate}
+  .stars:before{opacity:.45;transform:scale(1.4);animation-delay:1.5s}.stars:after{opacity:.3;transform:scale(1.8);animation-delay:3s}
+  @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+  .wrap{position:relative;width:min(100%,650px);text-align:center;padding:clamp(30px,7vw,62px) clamp(22px,6vw,54px);border:1px solid #d8c6ff45;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 24px 90px #0007,inset 0 1px #ffffff25;backdrop-filter:blur(12px)}
+  .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d7c5ff}
+  .sparkle{font-size:34px;margin:18px 0 12px;filter:drop-shadow(0 0 14px #e6cfff)}
+  h1{font-size:clamp(42px,10vw,76px);line-height:.98;font-weight:normal;letter-spacing:-.045em;margin:0;color:#fff4dc;text-shadow:0 4px 35px #e6b7ff30}
+  h1 span{display:block;color:#e3caff;font-style:italic;margin-top:8px}
+  .rule{height:1px;width:76px;margin:28px auto;background:linear-gradient(90deg,transparent,#e6caff,transparent)}
+  .message{font-size:clamp(16px,3.7vw,19px);line-height:1.85;color:#eee8f8;margin:0 auto;max-width:490px}
+  .wish{margin:24px auto 0;color:#f4dcae;font-size:clamp(17px,4vw,21px);font-style:italic;line-height:1.6}
+  button{margin-top:30px;border:1px solid #e8d7ff80;border-radius:999px;padding:13px 22px;background:#e5d2ff;color:#21152f;font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px #d7b8ff35;transition:transform .2s,box-shadow .2s}
+  button:hover{transform:translateY(-2px);box-shadow:0 12px 35px #d7b8ff55} button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .signoff{margin-top:36px;color:#cbbddd;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .name{display:block;margin-top:9px;color:#fff0cf;font:italic 27px Georgia,serif;letter-spacing:0;text-transform:none}
+  .footer{margin-top:28px;color:#a99dbd;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+  .confetti{position:fixed;top:-12px;width:7px;height:12px;border-radius:2px;pointer-events:none;animation:fall 2.8s linear forwards}
+  @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(720deg);opacity:.1}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="eyebrow">A little New Year wish, just for Boss 🥰</div>
+  <div class="sparkle" aria-hidden="true">✧ ✨ ✧</div>
+  <h1>Happy New <span>Year 2027</span></h1>
+  <div class="rule"></div>
+  <p class="message">Dear Boss 🥰, as the new year begins, I hope it brings you peaceful days, genuine smiles, unexpected happiness, and countless little reasons to feel grateful.</p>
+  <p class="wish">Some people make ordinary days feel a little brighter just by being themselves. You are one of those people. May every chapter ahead be kinder, brighter, and more beautiful than the last. 💫</p>
+  <button type="button" id="wishButton">Make a little wish ✨</button>
+  <div class="signoff">A little extra smile, whenever you cross my mind <span class="name">From Dogesh Bhai 🥰</span></div>
+  <div class="footer">New beginnings · Good energy · Beautiful moments</div>
+</main>
+<script>
+  document.getElementById('wishButton').addEventListener('click',()=>{
+    const colors=['#f7d98b','#e6caff','#ffffff','#b8e6ff','#ffc6d9'];
+    for(let i=0;i<65;i++){
+      const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3800);
+    }
+    document.getElementById('wishButton').textContent='May your wish come true 💜';
+  });
+</script>
+</body>
+</html>
